@@ -5,8 +5,8 @@ CMake preset, runs the OpenGL sample on the small sample data that ships in the 
 then walks through a minimal integration in C: a context with the defaults module's thread pool
 and file reader, an elevation pack, a geoid pack and an imagery pack, and a per-frame loop of
 view, update and draw with the OpenGL backend. It ends with pointers to the pages that go
-deeper. vgl is pre-1.0 (version 0.1.0), so the API may still change before version 1; the
-[changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) lists breaking changes.
+deeper. It describes vgl 1.0; the
+[changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) lists what changes after it.
 
 ## What you need
 

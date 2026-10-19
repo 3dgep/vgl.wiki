@@ -139,7 +139,7 @@ The format version (1.0) is independent of the library version. Manifests and sh
 - A **minor** version keeps files readable by older readers of the same major version. It may add optional manifest sections, append fields to sections and tile headers (readers skip them by size), define reserved fields and flags (zero keeps the old meaning), and add tile encodings and metadata keys.
 - Writers set the lowest minor version that defines what the file uses. Readers accept every minor version up to their own, and for a newer one report `VGL_RESULT_VERSION_MISMATCH` only on meeting an unknown required section or encoding.
 
-In practice: packs baked by one 1.x baker are readable by any 1.x runtime, except tiles in encodings that runtime does not know. The library is pre-1.0, so check the [CHANGELOG](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) when upgrading.
+In practice: packs baked by one 1.x baker are readable by any 1.x runtime, except tiles in encodings that runtime does not know. The [CHANGELOG](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) notes every change to the format.
 
 ## Validation
 

@@ -7,9 +7,9 @@ with `add_subdirectory` or `FetchContent`. It then describes what you get: the C
 its targets, their dependencies, the pkg-config modules, and what to do about DLLs on Windows.
 For the build itself and every CMake option, see [Building vgl](Building-vgl).
 
-> **No release is tagged yet.** vgl is at 0.1.0, before version 1.0. Version 1 ships as GitHub
-> release archives, a vcpkg port and a Conan recipe; until then, use the port and the recipe
-> from the repository, as described below, or build from source. The API may change before 1.0.
+> **vgl 1.0 is released** as [GitHub release archives](https://github.com/3dgep/vgl/releases/tag/v1.0.0), a vcpkg port and a
+> Conan recipe. Until the port is in the vcpkg registry and the recipe in ConanCenter, use them
+> from the repository, as described below.
 
 ## Which form to choose
 
@@ -17,7 +17,7 @@ For the build itself and every CMake option, see [Building vgl](Building-vgl).
 |---|---|---|
 | vcpkg overlay port | [`packaging/vcpkg/ports/vgl`](https://github.com/3dgep/vgl/tree/main/packaging/vcpkg/ports/vgl) | Features `defaults`, `gl` and `d3d11` (Windows) by default, plus `http` and `ogre` |
 | Conan 2 recipe | [`packaging/conan`](https://github.com/3dgep/vgl/tree/main/packaging/conan) | Options `with_defaults`, `with_gl` and `with_d3d11` (Windows) on by default, plus `with_http`. No Ogre backend, since ConanCenter has no Ogre 14 |
-| Release archives (planned, from version 1) | GitHub releases, built by [`.github/workflows/release.yml`](https://github.com/3dgep/vgl/blob/main/.github/workflows/release.yml) | Windows x64, Linux x64 and macOS (universal), each shared and static: the core, the defaults module without the HTTP reader, the OpenGL backend, and the Direct3D 11 backend on Windows |
+| [Release archives](https://github.com/3dgep/vgl/releases) | GitHub releases, built by [`.github/workflows/release.yml`](https://github.com/3dgep/vgl/blob/main/.github/workflows/release.yml) | Windows x64, Linux x64 and macOS (universal), each shared and static: the core, the defaults module without the HTTP reader, the OpenGL backend, and the Direct3D 11 backend on Windows |
 | `cmake --install` | Your own build | Whatever you configured |
 | Source tree in your build | `add_subdirectory` or `FetchContent` | Whatever you configure, built with your project |
 
@@ -110,7 +110,7 @@ require it from your project, for example with a `conanfile.txt`:
 
 ```ini
 [requires]
-vgl/0.1.0
+vgl/1.0.0
 
 [generators]
 CMakeDeps
@@ -141,12 +141,12 @@ the CMake file name is `vgl` and the targets have the same names (`vgl::vgl`, `v
 in the package; use Conan's `PkgConfigDeps` generator, which writes `vgl`, `vgl-defaults` and
 `vgl-gl` modules from the same description. There is no `vgl::ogre` in the Conan package.
 
-## Release archives (planned)
+## Release archives
 
-From version 1, each tag `v<version>` builds archives with
+Each tag `v<version>` builds archives with
 [`release.yml`](https://github.com/3dgep/vgl/blob/main/.github/workflows/release.yml) into a
-draft GitHub release, with `SHA256SUMS`. No release has been published yet. The archives will
-be:
+GitHub release, with `SHA256SUMS`; the first is [vgl 1.0.0](https://github.com/3dgep/vgl/releases/tag/v1.0.0). The archives
+are:
 
 | Archive | Built with |
 |---|---|
@@ -212,9 +212,9 @@ target_link_libraries(my_app PRIVATE vgl::vgl vgl::defaults vgl::gl)
 
 Configure with `-DCMAKE_PREFIX_PATH=<install prefix>`, or a package manager's toolchain.
 
-Before 1.0 the package version is compatible only within the same minor version
-(`SameMinorVersion`): `find_package(vgl 0.1)` accepts 0.1.x and rejects 0.2. From 1.0, it will
-be `SameMajorVersion`.
+The package version is compatible within a major version (`SameMajorVersion`):
+`find_package(vgl 1.0)` accepts any 1.x from 1.0 on, and rejects 2.0. (Before 1.0 it was
+`SameMinorVersion`.)
 
 ### Targets
 

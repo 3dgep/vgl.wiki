@@ -6,8 +6,9 @@ ellipsoid and draws it through backends for OpenGL / OpenGL ES, Direct3D 11 and 
 Windows, Linux, macOS, Android, iOS and in web browsers. This wiki is the integrator's guide:
 how to build vgl, embed it in an application, bake data for it and serve that data.
 
-> **Status:** vgl is before version 1.0 (currently 0.1.0), and the API can still change. See the
-> [changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) for breaking changes.
+> **Status:** vgl 1.0 is released ([release notes](https://github.com/3dgep/vgl/releases/tag/v1.0.0)). The C ABI stays
+> compatible within major version 1; the
+> [changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) lists every change.
 
 ## Where to start
 

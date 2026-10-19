@@ -38,7 +38,7 @@ The install rules ([`cmake/vgl_install.cmake`](https://github.com/3dgep/vgl/blob
 
 When vgl links an installed Zstandard, that package provides its own license. The packaging forms build on the same install rules ([`packaging/README.md`](https://github.com/3dgep/vgl/blob/main/packaging/README.md), [Installing vgl](Installing-vgl)):
 
-- **Release archives** (GitHub releases, once version 1 is tagged; none is tagged yet): an install prefix with `share/doc/vgl` holding `LICENSE`, `LICENSE.stb` and `LICENSE.zstd`. The archives do not include the HTTP reader, so they contain no libcurl.
+- **Release archives** ([GitHub releases](https://github.com/3dgep/vgl/releases)): an install prefix with `share/doc/vgl` holding `LICENSE`, `LICENSE.stb` and `LICENSE.zstd`. The archives do not include the HTTP reader, so they contain no libcurl.
 - **vcpkg port** (`packaging/vcpkg/ports/vgl`): installs vgl's `LICENSE` as the port's copyright file. Its dependencies come from vcpkg (stb, Zstandard, and libcurl with the `http` feature), and each carries its own copyright file.
 - **Conan recipe** (`packaging/conan`): copies `LICENSE` into the package's `licenses` folder; its dependencies (Zstandard, stb, and libcurl with `with_http`) come as Conan packages with their own licenses.
 
@@ -71,7 +71,7 @@ The sample data in `samples/data` is baked from these sources; its [README](http
 
 ## How the baker records attribution
 
-A bake configuration has an optional `metadata` object of strings or lists of strings. Every entry becomes a key and value in the pack manifest's `METADATA` section ([`docs/pack-format.md`](https://github.com/3dgep/vgl/blob/main/docs/pack-format.md), section 4.6, and [Pack format overview](Pack-Format-Overview)). A list repeats the key, once per value. The baker adds a `generator` entry, such as `vgl-bake 0.1.0`, itself.
+A bake configuration has an optional `metadata` object of strings or lists of strings. Every entry becomes a key and value in the pack manifest's `METADATA` section ([`docs/pack-format.md`](https://github.com/3dgep/vgl/blob/main/docs/pack-format.md), section 4.6, and [Pack format overview](Pack-Format-Overview)). A list repeats the key, once per value. The baker adds a `generator` entry, such as `vgl-bake 1.0.0`, itself.
 
 | Key | Repeats | Meaning |
 |---|---|---|

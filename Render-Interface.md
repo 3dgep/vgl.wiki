@@ -2,7 +2,7 @@
 
 This page is for integrators who draw the globe themselves, on the vgl core alone, without the built-in [OpenGL](OpenGL-Backend), [Direct3D 11](Direct3D-11-Backend) or [Ogre](Ogre-Backend) backends: a host engine with its own renderer, a Vulkan or Metal renderer, or a scene graph that wants the tiles as its own objects. It explains the frame API in `vgl/render.h` (and its C++ wrapper `vgl/render.hpp`), the resource lists, the draw list, the vertex, sample and texture formats, the transforms, the depth conventions, the shader math a renderer needs, and ends with a step-by-step skeleton of a custom backend. The specification is [docs/render-interface.md](https://github.com/3dgep/vgl/blob/main/docs/render-interface.md); this page summarizes it and links to it, and the specification wins where they differ.
 
-vgl is pre-1.0: the interface was reviewed before version 1 and its structures can now grow without breaking consumers (see [strides](#strides-and-growth)), but details may still change before 1.0.
+The interface was reviewed before version 1, and stays compatible within it: its structures grow without breaking consumers (see [strides](#strides-and-growth)).
 
 ## Contents
 

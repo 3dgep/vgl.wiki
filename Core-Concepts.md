@@ -405,8 +405,8 @@ info.cpu_budget = 128ull * 1024 * 1024;
   the table; its `user_data` must stay valid until the context is destroyed.
 
 From version 1.0, a host built against headers X.Y runs with any binary X.Z where Z >= Y.
-Before 1.0, the minor version must match, and breaking changes are listed in the
-[changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md). `vgl_version_get` reports the
+Breaking changes come only with a new major version, and the
+[changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) lists them. `vgl_version_get` reports the
 binary's version, and `VGL_VERSION_MAJOR`, `VGL_VERSION_MINOR`, `VGL_VERSION_PATCH` and
 `VGL_VERSION_STRING` the headers'.
 

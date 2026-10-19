@@ -31,7 +31,7 @@ The Ogre backend (`vgl/ogre.hpp`, CMake target `vgl::ogre`, sources in [backends
 
 Version 1 supports the Ogre backend on OpenGL 3+ and Direct3D 11, on Windows and Linux only.
 
-The shaders are written with Ogre's unified shader macros, so they are meant to compile for GLSL, GLSL ES, HLSL, Vulkan's GLSL and Metal; the remaining work for the other render systems is mostly build and CI. vgl is pre-1.0, so the Ogre interface may still change.
+The shaders are written with Ogre's unified shader macros, so they are meant to compile for GLSL, GLSL ES, HLSL, Vulkan's GLSL and Metal; the remaining work for the other render systems is mostly build and CI. Like the C API, the Ogre interface stays compatible within major version 1.
 
 ## Enabling and building
 
@@ -71,7 +71,7 @@ target_link_libraries(my_app PRIVATE vgl::vgl vgl::ogre)
 | vcpkg port (`packaging/vcpkg/ports/vgl`) | Feature `ogre`, which depends on vcpkg's `ogre` port: `vcpkg install vgl[ogre] --overlay-ports=<vgl>/packaging/vcpkg/ports` |
 | Conan recipe (`packaging/conan`) | Not available: ConanCenter has no Ogre 14, so the recipe leaves the backend out |
 
-No release is tagged yet; until the port and recipe are in the vcpkg registry and ConanCenter, use them from the repository as above. See [Installing vgl](Installing-vgl) and [packaging/README.md](https://github.com/3dgep/vgl/blob/main/packaging/README.md).
+The release archives leave the Ogre backend out; until the port and recipe are in the vcpkg registry and ConanCenter, use them from the repository as above. See [Installing vgl](Installing-vgl) and [packaging/README.md](https://github.com/3dgep/vgl/blob/main/packaging/README.md).
 
 When embedding vgl with `add_subdirectory`, set `VGL_BACKEND_OGRE` before adding it; vgl then looks for Ogre with `find_package(OGRE 14 CONFIG)` itself.
 

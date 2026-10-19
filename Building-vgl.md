@@ -7,8 +7,8 @@ Windows, Linux and macOS. For consuming a built or packaged vgl from your own pr
 [Installing vgl](Installing-vgl). Builds for browsers and phones have pages of their own:
 [Web builds](Web-Builds) and [Mobile platforms](Mobile-Platforms).
 
-> vgl is before version 1.0 (currently 0.1.0). Options and targets may still change; the
-> [changelog](https://github.com/3dgep/vgl/blob/main/CHANGELOG.md) lists breaking changes.
+> This page describes vgl 1.0. To use vgl without building it, see
+> [Installing vgl](Installing-vgl): release archives, vcpkg and Conan.
 
 ## Requirements
 
@@ -233,8 +233,9 @@ Things to know about each kind:
   next to the executables in a top-level build (`build/<preset>/bin/<Config>`). Your own
   executables need the DLLs next to them; see
   [Installing vgl](Installing-vgl#windows-dlls).
-- The library version is `0.1.0`, with `SOVERSION` `0.1` (major and minor): before 1.0, minor
-  versions may break compatibility.
+- The library version is `1.0.0`, with `SOVERSION` `1`: the C ABI stays compatible within a
+  major version, so the shared libraries are `libvgl.so.1` and `libvgl.1.dylib`. (Before 1.0,
+  the `SOVERSION` was the major and minor version.)
 
 ## Building without exceptions and RTTI
 

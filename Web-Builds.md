@@ -8,8 +8,7 @@ isolation), running the tests on Node.js, the OpenGL sample's page in
 streaming packs over HTTP from the browser (CORS), and how to use vgl in an Emscripten
 application of your own.
 
-> vgl is before version 1.0; the web build is checked in CI on every pull request, but details
-> can still change.
+> The web build is part of vgl 1.0, and is checked in CI on every pull request.
 
 ## What runs in the browser
 

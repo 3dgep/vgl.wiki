@@ -5,7 +5,7 @@ vgl's runtime is platform-independent, and Android and iOS are among its targets
 are checked in CI, what an integrator must supply on a phone or tablet (an OpenGL ES 3.0
 context, a function loader, I/O and tasks), and the current status of each backend on mobile.
 
-> **Status.** vgl is before version 1.0. The Android and iOS builds of the library, the defaults
+> **Status.** In vgl 1.0, the Android and iOS builds of the library, the defaults
 > module, the OpenGL / OpenGL ES backend, the tests and the headless sample are **compiled in
 > CI**, but nothing is **run** on a device, emulator or simulator yet, and the repository has
 > no mobile sample app. The OpenGL ES path itself is tested on desktop (Mesa's OpenGL ES, and
