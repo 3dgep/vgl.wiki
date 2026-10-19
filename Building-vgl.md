@@ -342,7 +342,7 @@ explicitly.
   `macos-clang-static` or `macos-clang-shared`.
 - The OpenGL backend runs on Apple's OpenGL 4.1 core profile. Apple ships no clip control, so
   the logarithmic depth convention applies. The Direct3D 11 backend is not built. The Ogre
-  backend is not yet supported on macOS (Ogre's Metal render system is planned).
+  backend is not supported on macOS in version 1 (Ogre's Metal render system follows, as milestone M3b).
 - The supported minimum is macOS 11, as universal binaries (arm64 and x86_64). The macOS
   presets set `CMAKE_OSX_ARCHITECTURES` to `arm64;x86_64` and `CMAKE_OSX_DEPLOYMENT_TARGET` to
   `11.0`, and compile Zstandard in (`VGL_ZSTD_PROVIDER=BUNDLED`), since a universal build needs

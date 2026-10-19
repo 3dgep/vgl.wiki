@@ -73,8 +73,8 @@ flowchart TB
 The backends are the [OpenGL / OpenGL ES backend](OpenGL-Backend) (OpenGL 3.3 core or
 OpenGL ES 3.0, and WebGL 2 in a browser), the [Direct3D 11 backend](Direct3D-11-Backend)
 (feature level 11_0) and the [Ogre backend](Ogre-Backend) (classic Ogre 14, on its OpenGL 3+
-and Direct3D 11 render systems so far; Vulkan is planned before version 1, and OpenGL ES 3,
-Metal and the mobile platforms after it, as milestone M3b). A host with its own renderer uses
+and Direct3D 11 render systems on Windows and Linux; Vulkan, macOS and the mobile platforms
+follow after version 1, as milestone M3b). A host with its own renderer uses
 the render interface directly, exactly as the built-in backends do.
 
 ## Packs, layers and tiles

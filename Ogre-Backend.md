@@ -25,9 +25,11 @@ The Ogre backend (`vgl/ogre.hpp`, CMake target `vgl::ogre`, sources in [backends
 | Ogre line | Ogre 14, the classic line (not Ogre-Next). The design settled on 14.6.0; the build downloads 14.6.1 when no Ogre is installed |
 | OpenGL 3+ render system | Supported on Windows and Linux, checked by the sample in CI (Mesa under Xvfb) |
 | Direct3D 11 render system | Supported on Windows, checked by the sample |
-| Vulkan render system | Planned before version 1: the release waits until it is verified |
-| OpenGL ES 3 and Metal, Android and iOS | Later (milestone M3b), after version 1 |
-| macOS | Not yet: the first version covers Windows and Linux; macOS is planned within M3 |
+| Vulkan render system | After version 1 (milestone M3b) |
+| macOS (Metal) | After version 1 (milestone M3b) |
+| OpenGL ES 3 and Metal, Android and iOS | After version 1 (milestone M3b) |
+
+Version 1 supports the Ogre backend on OpenGL 3+ and Direct3D 11, on Windows and Linux only.
 
 The shaders are written with Ogre's unified shader macros, so they are meant to compile for GLSL, GLSL ES, HLSL, Vulkan's GLSL and Metal; the remaining work for the other render systems is mostly build and CI. vgl is pre-1.0, so the Ogre interface may still change.
 
