@@ -136,7 +136,7 @@ Movements that start at the cursor pick the terrain under it with `vgl_context_r
 | R | North up and straight down |
 | 1 to 7 | Fly to a place (below) |
 | L | Switch between sunlight and a headlight |
-| F1 | Show or hide the panel |
+| F1 | Show or hide the panel; while it is hidden, the button "vgl (F1)" in the corner also brings it back |
 | F2 | Wireframe (`VGL_DEBUG_VIEW_WIREFRAME`) |
 | F3 | Colour by tile level (`VGL_DEBUG_VIEW_LEVEL_COLORS`) |
 | F4 | Imagery source: orange for coarser imagery, magenta for none (`VGL_DEBUG_VIEW_IMAGERY_SOURCE`) |
