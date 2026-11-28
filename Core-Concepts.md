@@ -196,11 +196,11 @@ GLSL, with `p` the camera-space position:
 
 ```glsl
 // log_depth_coefficient = 2.0 / log2(far + 1.0)
-// Vertex shader:
-v_log_depth = 1.0 + max(-p.z, 0.0);
-gl_Position.z = (log2(v_log_depth) * log_depth_coefficient - 1.0) * gl_Position.w;
+// Vertex shader: clip depth 0, linear, so that triangles clip at the camera's plane.
+v_log_depth = 1.0 - p.z;
+gl_Position.z = 0.0;
 // Fragment shader:
-gl_FragDepth = log2(v_log_depth) * log_depth_coefficient * 0.5;
+gl_FragDepth = log2(max(v_log_depth, 1.0)) * log_depth_coefficient * 0.5;
 ```
 
 Reversed-Z gives the best precision where it is available. A backend asked for a convention the

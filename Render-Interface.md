@@ -330,26 +330,26 @@ You own the depth buffer, its clearing and the projection, so you choose the con
 | Reversed-Z | `VGL_DEPTH_CONVENTION_REVERSED_Z` | Reversed: near to 1, far (ideally infinite) to 0, depth range 0 to 1 | 32-bit float; cleared to 0; compare `GREATER` | Direct3D 11, Vulkan, Metal; OpenGL 4.5, `ARB_clip_control` or `EXT_clip_control` |
 | Conventional | `VGL_DEPTH_CONVENTION_CONVENTIONAL` | Yours as it is | Any; cleared to 1; compare `LESS` | Small scenes only: distant terrain z-fights at planetary scale |
 
-The logarithmic convention writes window depth `log2(1 + w) / log2(1 + far)`, with *w* the distance along the view axis and *far* a far distance (`VGL_LOGARITHMIC_DEPTH_FAR_DEFAULT`, 1.0e8 m, when you give none). The vertex shader also moves the clip-space depth onto the same curve, so that the projection's planes clip nothing in front of the camera. With a 24-bit buffer and the default far distance it resolves about a millimetre at 1 km and a centimetre at 10 km. Write the same depth for your own geometry (an aircraft on the terrain, markers):
+The logarithmic convention writes window depth `log2(1 + w) / log2(1 + far)`, with *w* the distance along the view axis and *far* a far distance (`VGL_LOGARITHMIC_DEPTH_FAR_DEFAULT`, 1.0e8 m, when you give none). The vertex shader sets the clip-space depth to 0, which is linear in clip space and inside the clip volume wherever *w* is positive: the projection's planes clip nothing in front of the camera, and triangles that reach behind it clip at its plane, as large ones under a camera on the ground do. With a 24-bit buffer and the default far distance it resolves about a millimetre at 1 km and a centimetre at 10 km. Write the same depth for your own geometry (an aircraft on the terrain, markers):
 
 ```glsl
 // GLSL (OpenGL clip space, depth -1 to 1). log_depth_coefficient = 2.0 / log2(far + 1.0)
 // Vertex shader, with p the camera-space position:
-v_log_depth = 1.0 + max(-p.z, 0.0);
+v_log_depth = 1.0 - p.z;
 gl_Position = u_projection * p;
-gl_Position.z = (log2(v_log_depth) * log_depth_coefficient - 1.0) * gl_Position.w;
+gl_Position.z = 0.0;
 // Fragment shader:
-gl_FragDepth = log2(v_log_depth) * log_depth_coefficient * 0.5;
+gl_FragDepth = log2(max(v_log_depth, 1.0)) * log_depth_coefficient * 0.5;
 ```
 
 ```hlsl
 // HLSL (Direct3D clip space, depth 0 to 1), as backends/d3d11/terrain.hlsl does it.
 // Vertex shader:
-o.log_depth = 1.0 + max(-p.z, 0.0);
+o.log_depth = 1.0 - p.z;
 o.clip = mul(u_projection, p);
-o.clip.z = log2(o.log_depth) * log_depth_coefficient * 0.5 * o.clip.w;
+o.clip.z = 0.0;
 // Pixel shader, writing SV_Depth:
-o.depth = log2(i.log_depth) * log_depth_coefficient * 0.5;
+o.depth = log2(max(i.log_depth, 1.0)) * log_depth_coefficient * 0.5;
 ```
 
 Using the distance along the view axis rather than clip-space *w* keeps the convention working with orthographic projections. Writing depth in the fragment shader disables early depth rejection on most hardware; reversed-Z avoids that where it is available.
